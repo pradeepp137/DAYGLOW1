@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: #FFFDF5;
+  --foreground: #222222;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top right, rgba(255, 214, 51, 0.22), transparent 32rem),
+    radial-gradient(circle at bottom left, rgba(255, 243, 194, 0.65), transparent 30rem),
+    var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: #FFD633;
+  color: #222222;
+}
+
+.focus-ring {
+  @apply focus:outline-none focus-visible:ring-4 focus-visible:ring-yellow-300/40;
+}
+
+.card {
+  @apply rounded-3xl border border-dayglow-line bg-white shadow-glow;
+}
+
+.card-pad {
+  @apply p-5 md:p-6;
+}
+
+.input {
+  @apply w-full rounded-2xl border border-dayglow-line bg-white px-4 py-3 text-sm text-dayglow-ink outline-none transition focus:border-dayglow-yellow focus:ring-4 focus:ring-yellow-300/20;
+}
+
+.label {
+  @apply mb-2 block text-xs font-bold uppercase tracking-wide text-neutral-500;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-bold transition active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60;
+}
+
+.btn-primary {
+  @apply bg-dayglow-yellow text-dayglow-ink shadow-[0_12px_28px_rgba(255,214,51,0.35)] hover:bg-[#E9BE12];
+}
+
+.btn-secondary {
+  @apply bg-neutral-100 text-dayglow-ink hover:bg-neutral-200;
+}
+
+.btn-danger {
+  @apply bg-red-50 text-red-600 hover:bg-red-100;
+}
+
+.badge {
+  @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #EDEADF;
+  border-radius: 999px;
+}
