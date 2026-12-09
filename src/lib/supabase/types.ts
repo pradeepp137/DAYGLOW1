@@ -55,6 +55,7 @@ export interface Database {
         Row: {
           id: string;
           full_name: string;
+          date_of_birth: string | null;
           avatar_url: string | null;
           bio: string;
           timezone: string;
@@ -65,6 +66,7 @@ export interface Database {
         Insert: {
           id: string;
           full_name?: string;
+          date_of_birth?: string | null;
           avatar_url?: string | null;
           bio?: string;
           timezone?: string;
@@ -74,6 +76,7 @@ export interface Database {
         };
         Update: {
           full_name?: string;
+          date_of_birth?: string | null;
           avatar_url?: string | null;
           bio?: string;
           timezone?: string;

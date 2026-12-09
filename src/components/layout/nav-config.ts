@@ -6,7 +6,6 @@ import {
   Flame,
   Home,
   NotebookPen,
-  Settings,
   Target
 } from "lucide-react";
 
@@ -50,10 +49,5 @@ export const appNav = [
     title: "Activity",
     href: "/activity",
     icon: Activity
-  },
-  {
-    title: "Settings",
-    href: "/settings",
-    icon: Settings
   }
 ] as const;

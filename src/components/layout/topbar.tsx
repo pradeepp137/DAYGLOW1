@@ -34,6 +34,10 @@ const titles: Record<string, { title: string; subtitle: string }> = {
     title: "Activity",
     subtitle: "Everything you have done"
   },
+  "/profile": {
+    title: "My profile",
+    subtitle: "Your personal details and account"
+  },
   "/settings": {
     title: "Settings",
     subtitle: "Profile and account preferences"

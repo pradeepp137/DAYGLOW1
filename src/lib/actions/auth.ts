@@ -36,14 +36,54 @@ export async function signInAction(
   redirect("/dashboard");
 }
 
+export async function signInWithGoogleAction(
+  _previousState: ActionResult<null>,
+  _formData: FormData
+): Promise<ActionResult<null>> {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
+  if (!siteUrl) {
+    return actionError("Google sign-in is not configured. Please try again later.");
+  }
+
+  let redirectTo: string;
+  try {
+    const callbackUrl = new URL("/auth/callback", siteUrl);
+    redirectTo = callbackUrl.toString();
+  } catch {
+    return actionError("Google sign-in is not configured. Please try again later.");
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo,
+      queryParams: { prompt: "select_account" }
+    }
+  });
+
+  if (error) {
+    return actionError(error.message);
+  }
+
+  if (!data.url) {
+    return actionError("Could not start Google sign-in. Please try again.");
+  }
+
+  redirect(data.url);
+}
+
 export async function signUpAction(
   _previousState: ActionResult<null>,
   formData: FormData
 ): Promise<ActionResult<null>> {
   const parsed = registerSchema.safeParse({
     fullName: formData.get("fullName"),
+    dateOfBirth: formData.get("dateOfBirth"),
     email: formData.get("email"),
-    password: formData.get("password")
+    password: formData.get("password"),
+    confirmPassword: formData.get("confirmPassword")
   });
 
   if (!parsed.success) {
@@ -54,15 +94,25 @@ export async function signUpAction(
   }
 
   const supabase = await createClient();
+  let emailRedirectTo: string;
+  try {
+    emailRedirectTo = new URL(
+      "/auth/callback?next=%2Fdashboard",
+      process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+    ).toString();
+  } catch {
+    return actionError("Sign-up redirects are not configured correctly.");
+  }
 
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
       data: {
-        full_name: parsed.data.fullName
+        full_name: parsed.data.fullName,
+        date_of_birth: parsed.data.dateOfBirth
       },
-      emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/auth/callback`
+      emailRedirectTo
     }
   });
 
@@ -70,7 +120,15 @@ export async function signUpAction(
     return actionError(error.message);
   }
 
-  redirect("/dashboard");
+  if (data.session) {
+    redirect("/dashboard");
+  }
+
+  return {
+    ok: true,
+    data: null,
+    message: "Account created. Check your email to confirm your address."
+  };
 }
 
 export async function resetPasswordRequestAction(
@@ -139,8 +197,25 @@ export async function updatePasswordAction(
   };
 }
 
-export async function signOutAction() {
+async function signOutAndRedirect(path: string) {
   const supabase = await createClient();
-  await supabase.auth.signOut();
-  redirect("/login");
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    throw new Error(`Could not sign out: ${error.message}`);
+  }
+
+  redirect(path);
+}
+
+export async function signOutAction() {
+  await signOutAndRedirect("/login");
+}
+
+export async function switchAccountAction() {
+  await signOutAndRedirect("/login?switch=1");
+}
+
+export async function createNewAccountAction() {
+  await signOutAndRedirect("/register");
 }

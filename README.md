@@ -14,9 +14,10 @@ Next.js 15 (App Router) + TypeScript + Tailwind CSS + Supabase (Auth, PostgreSQL
    Never add the service-role key.
 3. Create a Supabase project (or run locally with `npx supabase start`), then apply the schema:
    `npx supabase link --project-ref <your-project-ref>` and `npx supabase db push`
-   (migration: `supabase/migrations/202612080001_initial_dayglow_schema.sql`).
-4. In Supabase > Authentication > URL Configuration set Site URL `http://localhost:3000`
-   and Redirect URL `http://localhost:3000/auth/callback`.
+   (migrations are in `supabase/migrations/`).
+4. In Supabase > Authentication > Providers, enable Google and configure its OAuth credentials.
+   In URL Configuration set Site URL `http://localhost:3000` and Redirect URL
+   `http://localhost:3000/auth/callback`.
 5. `npm run dev` and open http://localhost:3000
 
 ## Scripts

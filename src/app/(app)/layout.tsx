@@ -3,27 +3,37 @@ import { Sidebar } from "@/components/layout/sidebar";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { PathnameAwareTopbar } from "@/components/layout/pathname-provider";
 import { Providers } from "@/components/providers";
-import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedContext } from "@/lib/actions/helpers";
 
 export default async function AppLayout({
   children
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = await createClient();
-  const {
-    data: { user }
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect("/login");
+  let context: Awaited<ReturnType<typeof getAuthenticatedContext>>;
+  try {
+    context = await getAuthenticatedContext();
+  } catch (error) {
+    if (error instanceof Error && error.message === "AUTH_REQUIRED") {
+      redirect("/login");
+    }
+    throw error;
   }
 
-  const { data: profile } = await supabase
+  const { supabase, user } = context;
+  const { data: profile, error } = await supabase
     .from("profiles")
-    .select("full_name,avatar_url")
+    .select("full_name,avatar_url,date_of_birth")
     .eq("id", user.id)
-    .single();
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Could not load profile: ${error.message}`);
+  }
+
+  if (!profile?.date_of_birth) {
+    redirect("/complete-profile");
+  }
 
   return (
     <Providers>
@@ -33,7 +43,10 @@ export default async function AppLayout({
         <main className="px-4 pb-28 pt-6 md:px-8 xl:ml-72 xl:pb-10">
           <div className="mx-auto w-full max-w-7xl">{children}</div>
         </main>
-        <MobileNav />
+        <MobileNav
+          profile={profile}
+          email={user.email ?? "user@dayglow.app"}
+        />
       </div>
     </Providers>
   );

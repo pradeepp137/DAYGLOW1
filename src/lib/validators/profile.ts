@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { dateOfBirthSchema } from "@/lib/validators/auth";
 
 export const profileSchema = z.object({
   full_name: z
@@ -16,10 +17,5 @@ export const profileSchema = z.object({
     .trim()
     .min(1, "Select a timezone.")
     .max(100, "Timezone is invalid."),
-  week_starts_on: z.coerce.number().int().min(0).max(6).default(1),
-  avatar_url: z
-    .union([z.string().url("Avatar must be a valid URL."), z.literal(""), z.null()])
-    .transform((value) => (value === "" ? null : value))
-    .optional()
-    .default(null),
+  date_of_birth: dateOfBirthSchema.optional(),
 });

@@ -12,6 +12,8 @@ const protectedPrefixes = [
   "/analytics",
   "/activity",
   "/settings",
+  "/profile",
+  "/complete-profile",
 ];
 
 const authRoutes = [

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import type {
   ActivityKind,
@@ -6,10 +7,10 @@ import type {
 } from "@/lib/supabase/types";
 import { createClient } from "@/lib/supabase/server";
 
-export async function getAuthenticatedContext(): Promise<{
+export const getAuthenticatedContext = cache(async (): Promise<{
   supabase: SupabaseClient<Database>;
   user: User;
-}> {
+}> => {
   const supabase = await createClient();
 
   const {
@@ -22,7 +23,7 @@ export async function getAuthenticatedContext(): Promise<{
   }
 
   return { supabase, user };
-}
+});
 
 export function readableDatabaseError(error: {
   code?: string;
