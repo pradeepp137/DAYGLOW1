@@ -17,8 +17,11 @@ Next.js 15 (App Router) + TypeScript + Tailwind CSS + Supabase (Auth, PostgreSQL
    `npx supabase link --project-ref <your-project-ref>`, then run `npm run supabase:push`.
    Migrations are in `supabase/migrations/`.
 4. In Supabase > Authentication > Providers, enable Google and configure its OAuth credentials.
-   Add `http://localhost:3000/auth/callback` to the Supabase redirect URL allow list. For the
-   Google OAuth client's authorized redirect URI, use the callback URL shown by Supabase.
+   Add `http://localhost:3000/auth/callback` and your production site's
+   `https://<your-domain>/auth/callback` to the Supabase redirect URL allow list. For the Google
+   OAuth client's authorized redirect URI, use the callback URL shown by Supabase.
+   Set `NEXT_PUBLIC_SITE_URL` to your production site's origin in the Vercel environment settings
+   for password-recovery links and as a fallback for auth redirects.
 5. `npm run dev` and open http://localhost:3000
 
 ## Scripts

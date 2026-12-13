@@ -1,5 +1,6 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -9,6 +10,34 @@ import {
   registerSchema
 } from "@/lib/validators/auth";
 import { actionError, type ActionResult } from "@/lib/actions/types";
+
+function getHttpOrigin(value: string) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:"
+      ? url.origin
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+async function getSiteUrl() {
+  const requestHeaders = await headers();
+  const requestOrigin = requestHeaders.get("origin");
+  const requestHost =
+    requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
+
+  if (requestOrigin && requestHost) {
+    const origin = getHttpOrigin(requestOrigin);
+    if (origin && new URL(origin).host === requestHost) {
+      return origin;
+    }
+  }
+
+  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  return configuredUrl ? getHttpOrigin(configuredUrl) : null;
+}
 
 export async function signInAction(
   _previousState: ActionResult<null>,
@@ -40,17 +69,9 @@ export async function signInWithGoogleAction(
   _previousState: ActionResult<null>,
   _formData: FormData
 ): Promise<ActionResult<null>> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const siteUrl = await getSiteUrl();
 
   if (!siteUrl) {
-    return actionError("Google sign-in is not configured. Please try again later.");
-  }
-
-  let redirectTo: string;
-  try {
-    const callbackUrl = new URL("/auth/callback", siteUrl);
-    redirectTo = callbackUrl.toString();
-  } catch {
     return actionError("Google sign-in is not configured. Please try again later.");
   }
 
@@ -58,7 +79,7 @@ export async function signInWithGoogleAction(
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
     options: {
-      redirectTo,
+      redirectTo: new URL("/auth/callback", siteUrl).toString(),
       queryParams: { prompt: "select_account" }
     }
   });
@@ -94,15 +115,14 @@ export async function signUpAction(
   }
 
   const supabase = await createClient();
-  let emailRedirectTo: string;
-  try {
-    emailRedirectTo = new URL(
-      "/auth/callback?next=%2Fdashboard",
-      process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-    ).toString();
-  } catch {
+  const siteUrl = await getSiteUrl();
+  if (!siteUrl) {
     return actionError("Sign-up redirects are not configured correctly.");
   }
+  const emailRedirectTo = new URL(
+    "/auth/callback?next=%2Fdashboard",
+    siteUrl
+  ).toString();
 
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
@@ -147,10 +167,15 @@ export async function resetPasswordRequestAction(
   }
 
   const supabase = await createClient();
+  const siteUrl = await getSiteUrl();
+  if (!siteUrl) {
+    return actionError("Password recovery redirects are not configured correctly.");
+  }
+
   const { error } = await supabase.auth.resetPasswordForEmail(
     parsed.data.email,
     {
-      redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/reset-password`
+      redirectTo: new URL("/reset-password", siteUrl).toString()
     }
   );
 
