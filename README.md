@@ -20,13 +20,28 @@ Next.js 15 (App Router) + TypeScript + Tailwind CSS + Supabase (Auth, PostgreSQL
    Add `http://localhost:3000/auth/callback` and your production site's
    `https://<your-domain>/auth/callback` to the Supabase redirect URL allow list. For the Google
    OAuth client's authorized redirect URI, use the callback URL shown by Supabase.
-   Set `NEXT_PUBLIC_SITE_URL` to your production site's origin in the Vercel environment settings
+   Set `NEXT_PUBLIC_SITE_URL` to your production site's origin in the deployment build environment
    for password-recovery links and as a fallback for auth redirects.
 5. `npm run dev` and open http://localhost:3000
 
 ## Scripts
 
-`npm run dev`, `npm run build`, `npm run start`, `npm run lint`, `npm run typecheck`
+`npm run dev`, `npm run build`, `npm run start`, `npm run lint`, `npm run typecheck`,
+`npm run preview`, `npm run deploy`, `npm run cf-typegen`
+
+## Cloudflare Workers
+
+This project uses the OpenNext Cloudflare adapter. Run `npm run preview` to build and preview
+the app in the Workers runtime, or `npm run deploy` to deploy it. Run `npm run cf-typegen` to
+generate Cloudflare binding types.
+
+Configure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_SITE_URL`
+as build-time environment variables in your Cloudflare build environment. The `NEXT_PUBLIC_`
+values are embedded in the browser bundle by Next.js; do not put them in `wrangler.jsonc` or
+commit them. Add your deployed site's `/auth/callback` URL to the Supabase redirect URL allow list.
+For local preview, create the ignored `.dev.vars` file with `NEXTJS_ENV=development` and the
+environment values needed by the app. OpenNext has limited Windows support; use WSL if local
+Workers runtime commands fail on Windows.
 
 ## Validation
 

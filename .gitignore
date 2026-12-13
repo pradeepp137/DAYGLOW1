@@ -9,6 +9,9 @@ coverage
 .env.*.local
 !.env.example
 .vercel
+.open-next
+.wrangler
+.dev.vars
 .DS_Store
 *.log
 supabase/.branches
