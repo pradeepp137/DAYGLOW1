@@ -37,11 +37,11 @@ export default async function AppLayout({
 
   return (
     <Providers>
-      <div className="min-h-screen">
+      <div className="min-h-screen min-w-0">
         <Sidebar profile={profile} email={user.email ?? "user@dayglow.app"} />
         <PathnameAwareTopbar />
-        <main className="px-4 pb-28 pt-6 md:px-8 xl:ml-72 xl:pb-10">
-          <div className="mx-auto w-full max-w-7xl">{children}</div>
+        <main className="min-w-0 overflow-x-hidden px-4 pb-28 pt-6 md:px-8 xl:ml-72 xl:pb-10">
+          <div className="mx-auto w-full min-w-0 max-w-7xl">{children}</div>
         </main>
         <MobileNav
           profile={profile}

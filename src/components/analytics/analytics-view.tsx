@@ -48,7 +48,7 @@ export function AnalyticsView({
   ];
 
   return (
-    <div>
+    <div className="min-w-0">
       <PageHeader
         title="Analytics"
         subtitle="Productivity in numbers"
@@ -72,22 +72,22 @@ export function AnalyticsView({
         }
       />
 
-      <div className={isPending ? "pointer-events-none opacity-60" : ""}>
-        <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className={isPending ? "pointer-events-none min-w-0 opacity-60" : "min-w-0"}>
+        <div className="mb-5 grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard icon={<ListChecks className="size-5" />} label="Total tasks" value={data.totalTasks} />
           <StatCard icon={<CheckCircle2 className="size-5" />} label="Completed" value={data.completedTasks} tone="green" />
           <StatCard icon={<Clock className="size-5" />} label="Overdue" value={data.overdueTasks} tone="red" />
           <StatCard icon={<TrendingUp className="size-5" />} label="Completion rate" value={data.completionRate + "%"} tone="yellow" />
         </div>
 
-        <div className="mb-5 grid gap-5 lg:grid-cols-3">
+        <div className="mb-5 grid min-w-0 gap-5 lg:grid-cols-3">
           <ScoreCard label="Habit consistency" value={data.habitConsistency} icon={<Flame className="size-5" />} />
           <ScoreCard label="Avg goal progress" value={data.averageGoalProgress} icon={<Target className="size-5" />} />
           <ScoreCard label="Productivity score" value={data.productivityScore} icon={<BarChart3 className="size-5" />} highlight />
         </div>
 
-        <div className="mb-5 grid gap-5 lg:grid-cols-[1.5fr_1fr]">
-          <div className="card">
+        <div className="mb-5 grid min-w-0 gap-5 lg:grid-cols-[1.5fr_1fr]">
+          <div className="card min-w-0">
             <div className="border-b border-dayglow-line px-5 py-4">
               <h3 className="text-lg font-extrabold tracking-tight">Completion trend</h3>
             </div>
@@ -96,7 +96,7 @@ export function AnalyticsView({
             </div>
           </div>
 
-          <div className="card card-pad">
+          <div className="card card-pad min-w-0">
             <h3 className="mb-4 text-lg font-extrabold tracking-tight">By category</h3>
             <div className="grid gap-3">
               {Object.entries(data.categoryDistribution).map(([cat, count]) => {
@@ -122,7 +122,7 @@ export function AnalyticsView({
           </div>
         </div>
 
-        <div className="card card-pad">
+        <div className="card card-pad min-w-0">
           <h3 className="mb-4 text-lg font-extrabold tracking-tight">By priority</h3>
           <div className="grid gap-3 sm:grid-cols-3">
             {(["high", "medium", "low"] as const).map((p) => {

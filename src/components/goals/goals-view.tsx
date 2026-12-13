@@ -102,7 +102,7 @@ export function GoalsView({
   const completed = goals.filter((g) => g.completed);
 
   return (
-    <div>
+    <div className="min-w-0">
       <PageHeader
         title="Goals"
         subtitle="Track bigger outcomes with milestones"

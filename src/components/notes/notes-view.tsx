@@ -117,7 +117,7 @@ export function NotesView({ initialNotes }: { initialNotes: Note[] }) {
   }
 
   return (
-    <div>
+    <div className="min-w-0">
       <PageHeader
         title="Notes"
         subtitle="Stored in Supabase, saved automatically"
@@ -128,8 +128,8 @@ export function NotesView({ initialNotes }: { initialNotes: Note[] }) {
         }
       />
 
-      <div className="grid h-[calc(100vh-13rem)] grid-cols-1 overflow-hidden rounded-3xl border border-dayglow-line bg-white shadow-glow md:grid-cols-[300px_1fr]">
-        <aside className="flex flex-col border-r border-dayglow-line">
+      <div className="grid h-[calc(100vh-13rem)] min-w-0 grid-cols-1 overflow-hidden rounded-3xl border border-dayglow-line bg-white shadow-glow md:grid-cols-[300px_1fr]">
+        <aside className="flex min-w-0 flex-col border-r border-dayglow-line">
           <div className="border-b border-dayglow-line p-3">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-400" />
@@ -185,7 +185,7 @@ export function NotesView({ initialNotes }: { initialNotes: Note[] }) {
         </aside>
 
         {active ? (
-          <div className="flex flex-col overflow-hidden">
+          <div className="flex min-w-0 flex-col overflow-hidden">
             <div className="flex items-center justify-between border-b border-dayglow-line px-5 py-3">
               <span className="text-xs font-bold text-neutral-400">
                 {saving ? "Saving..." : "Saved to Supabase"}

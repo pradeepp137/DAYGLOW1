@@ -145,7 +145,7 @@ export function HabitsView({
   }
 
   return (
-    <div>
+    <div className="min-w-0">
       <PageHeader
         title="Habits"
         subtitle="Build streaks day by day"
@@ -168,8 +168,8 @@ export function HabitsView({
           }
         />
       ) : (
-        <div className="card overflow-hidden">
-          <div className="overflow-x-auto">
+        <div className="card min-w-0 overflow-hidden">
+          <div className="min-w-0 overflow-x-auto">
             <table className="w-full min-w-[640px]">
               <thead>
                 <tr className="border-b border-dayglow-line">

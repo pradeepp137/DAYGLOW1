@@ -171,7 +171,7 @@ export function TasksView({ initialTasks }: { initialTasks: Task[] }) {
   ];
 
   return (
-    <div>
+    <div className="min-w-0">
       <PageHeader
         title="My tasks"
         subtitle="Everything on your plate, stored in Supabase"
@@ -190,7 +190,7 @@ export function TasksView({ initialTasks }: { initialTasks: Task[] }) {
         }
       />
 
-      <div className="card card-pad mb-5 grid gap-3 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="card card-pad mb-5 grid min-w-0 gap-3 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="relative">
           <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-neutral-400" />
           <Input
@@ -246,7 +246,7 @@ export function TasksView({ initialTasks }: { initialTasks: Task[] }) {
           }
         />
       ) : (
-        <div className="grid gap-3">
+        <div className="grid min-w-0 gap-3">
           {visible.map((task) => (
             <TaskItem
               key={task.id}

@@ -160,7 +160,7 @@ export function CalendarView({ initialTasks }: { initialTasks: Task[] }) {
     : [];
 
   return (
-    <div>
+    <div className="min-w-0">
       <PageHeader
         title="Calendar"
         subtitle="Plan across the month"
@@ -177,32 +177,32 @@ export function CalendarView({ initialTasks }: { initialTasks: Task[] }) {
         }
       />
 
-      <div className="card mb-5">
-        <div className="flex items-center justify-between border-b border-dayglow-line px-5 py-4">
-          <div className="flex items-center gap-2">
+      <div className="card mb-5 min-w-0 overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dayglow-line px-3 py-3 sm:px-5 sm:py-4">
+          <div className="flex w-full min-w-0 items-center gap-1 sm:w-auto sm:flex-1 sm:gap-2">
             <button
               onClick={() => navigate(-1)}
-              className="grid size-9 place-items-center rounded-xl hover:bg-neutral-100"
+              className="grid size-9 shrink-0 place-items-center rounded-xl hover:bg-neutral-100"
             >
               <ChevronLeft className="size-5" />
             </button>
-            <h2 className="min-w-52 text-center text-lg font-extrabold tracking-tight">
+            <h2 className="min-w-0 flex-1 truncate text-center text-base font-extrabold tracking-tight sm:min-w-52 sm:text-lg">
               {headerLabel()}
             </h2>
             <button
               onClick={() => navigate(1)}
-              className="grid size-9 place-items-center rounded-xl hover:bg-neutral-100"
+              className="grid size-9 shrink-0 place-items-center rounded-xl hover:bg-neutral-100"
             >
               <ChevronRight className="size-5" />
             </button>
           </div>
-          <div className="flex gap-1">
+          <div className="flex w-full flex-wrap gap-1 sm:w-auto sm:shrink-0">
             {(["month", "week", "day"] as ViewMode[]).map((v) => (
               <button
                 key={v}
                 onClick={() => setView(v)}
                 className={cn(
-                  "rounded-xl px-3 py-2 text-xs font-extrabold transition",
+                  "shrink-0 rounded-xl px-3 py-2 text-xs font-extrabold transition",
                   view === v
                     ? "bg-dayglow-yellow text-dayglow-ink"
                     : "text-neutral-500 hover:bg-neutral-100"
@@ -214,7 +214,7 @@ export function CalendarView({ initialTasks }: { initialTasks: Task[] }) {
           </div>
         </div>
 
-        <div className="p-4">
+        <div className="min-w-0 p-3 sm:p-4">
           {view === "month" && (
             <MonthGrid
               current={current}
@@ -317,13 +317,13 @@ function MonthGrid({
   }
 
   return (
-    <div>
-      <div className="mb-2 grid grid-cols-7 text-center text-xs font-extrabold uppercase text-neutral-400">
+    <div className="min-w-0">
+      <div className="mb-2 grid min-w-0 grid-cols-7 gap-0.5 text-center text-xs font-extrabold uppercase text-neutral-400 sm:gap-1">
         {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
-          <div key={d} className="py-2">{d}</div>
+          <div key={d} className="min-w-0 overflow-hidden py-2">{d}</div>
         ))}
       </div>
-      <div className="grid grid-cols-7 gap-1">
+      <div className="grid min-w-0 grid-cols-7 gap-0.5 sm:gap-1">
         {cells.map((cell, idx) => {
           const key = dateKey(cell);
           const isToday = sameDay(cell, today);
@@ -337,7 +337,7 @@ function MonthGrid({
               key={idx}
               onClick={() => onSelectDay(new Date(cell))}
               className={cn(
-                "relative min-h-16 rounded-2xl p-2 text-left transition",
+                "relative min-h-14 min-w-0 overflow-hidden rounded-xl p-1 text-left transition sm:min-h-16 sm:rounded-2xl sm:p-2",
                 isSelected
                   ? "bg-dayglow-yellow"
                   : isToday
@@ -355,11 +355,11 @@ function MonthGrid({
                 {cell.getDate()}
               </span>
               {dayTasks.length > 0 && (
-                <div className="mt-1 flex flex-col gap-0.5">
+                <div className="mt-1 flex min-w-0 flex-col gap-0.5">
                   {dayTasks.slice(0, 3).map((task) => (
                     <div
                       key={task.id}
-                      className="truncate rounded px-1 py-0.5 text-[10px] font-bold"
+                      className="min-w-0 truncate rounded px-1 py-0.5 text-[10px] font-bold"
                       style={{
                         backgroundColor:
                           CATEGORY_META[task.category].color + "22",
@@ -370,14 +370,14 @@ function MonthGrid({
                     </div>
                   ))}
                   {dayTasks.length > 3 && (
-                    <span className="text-[10px] font-bold text-neutral-400">
+                    <span className="block min-w-0 truncate text-[10px] font-bold text-neutral-400">
                       +{dayTasks.length - 3} more
                     </span>
                   )}
                 </div>
               )}
               {completed > 0 && (
-                <span className="absolute right-2 top-2 size-2 rounded-full bg-emerald-400" />
+                <span className="absolute right-1 top-1 size-2 rounded-full bg-emerald-400 sm:right-2 sm:top-2" />
               )}
             </button>
           );
@@ -403,7 +403,7 @@ function WeekGrid({
   const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
 
   return (
-    <div className="grid grid-cols-7 gap-2">
+    <div className="grid min-w-0 grid-cols-7 gap-0.5 sm:gap-1">
       {days.map((day) => {
         const key = dateKey(day);
         const isToday = sameDay(day, today);
@@ -415,7 +415,7 @@ function WeekGrid({
             key={key}
             onClick={() => onSelectDay(new Date(day))}
             className={cn(
-              "min-h-32 rounded-2xl p-3 text-left transition",
+              "min-h-28 min-w-0 overflow-hidden rounded-xl p-1 text-left transition sm:min-h-32 sm:rounded-2xl sm:p-2",
               isSelected
                 ? "bg-dayglow-yellow"
                 : isToday
@@ -423,15 +423,15 @@ function WeekGrid({
                   : "border border-dayglow-line hover:bg-neutral-50"
             )}
           >
-            <p className={cn("text-xs font-extrabold", isToday && !isSelected ? "text-[#A78300]" : "")}>
+            <p className={cn("min-w-0 truncate text-xs font-extrabold", isToday && !isSelected ? "text-[#A78300]" : "")}>
               {day.toLocaleDateString("en-IN", { weekday: "short" })}
             </p>
-            <p className="text-xl font-extrabold">{day.getDate()}</p>
-            <div className="mt-2 grid gap-1">
+            <p className="min-w-0 truncate text-lg font-extrabold sm:text-xl">{day.getDate()}</p>
+            <div className="mt-1 grid min-w-0 gap-1 sm:mt-2">
               {dayTasks.slice(0, 4).map((task) => (
                 <div
                   key={task.id}
-                  className="truncate rounded px-1 py-0.5 text-[10px] font-bold"
+                  className="min-w-0 truncate rounded px-1 py-0.5 text-[10px] font-bold"
                   style={{
                     backgroundColor: CATEGORY_META[task.category].color + "22",
                     color: CATEGORY_META[task.category].color
