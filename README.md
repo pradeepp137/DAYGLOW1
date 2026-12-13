@@ -37,8 +37,10 @@ generate Cloudflare binding types.
 
 Configure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_SITE_URL`
 as build-time environment variables in your Cloudflare build environment. The `NEXT_PUBLIC_`
-values are embedded in the browser bundle by Next.js; do not put them in `wrangler.jsonc` or
-commit them. Add your deployed site's `/auth/callback` URL to the Supabase redirect URL allow list.
+values are embedded in the browser bundle by Next.js; keep Supabase values out of the repository
+and do not put keys in `wrangler.jsonc`. For the current deployment, set `NEXT_PUBLIC_SITE_URL` to
+`https://dayglow1.dawnn.workers.dev` and add
+`https://dayglow1.dawnn.workers.dev/auth/callback` to the Supabase redirect URL allow list.
 For local preview, create the ignored `.dev.vars` file with `NEXTJS_ENV=development` and the
 environment values needed by the app. OpenNext has limited Windows support; use WSL if local
 Workers runtime commands fail on Windows.
